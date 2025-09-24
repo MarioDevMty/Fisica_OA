@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coordenadas Polares y Rectangulares</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <link rel="stylesheet" href="katex/katex.min.css">
+    <script defer src="katex/katex.min.js"></script>
+    <script defer src="katex/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <style>
+        .content-page h2 {
+            color: #333;
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 10px;
+        }
+        .content-page p {
+            line-height: 1.6;
+        }
+        .content-page ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .content-page li {
+            background: #f4f4f4;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .equation-box {
+            background: #eef;
+            border: 1px solid #ccd;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        .coordinate-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .coordinate-table th, .coordinate-table td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        .coordinate-table th {
+            background-color: #f2f2f2;
+        }
+        .katex {
+            display: inline !important;
+            white-space: nowrap !important;
+        }
+        .katex-display {
+            display: block !important;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav-dots">
+        <ul>
+            <li><a href="index.html">1</a></li>
+            <li><a href="teoria.html" class="active">2</a></li>
+            <li><a href="gamificacion.html">3</a></li>
+            <li><a href="evaluacion.html">4</a></li>
+        </ul>
+    </nav>
+    <main>
+        <div class="content-page">
+            <h2>Coordenadas Polares y Rectangulares</h2>
+            <p>Las **coordenadas rectangulares** \( (x, y) \) describen una posición en un plano usando la distancia horizontal y vertical desde el origen. Por otro lado, las **coordenadas polares** \( (r, \theta) \) describen la misma posición usando la distancia \( r \) desde el origen y el ángulo \( \theta \) con respecto al eje positivo de las x.</p>
+            
+            <p>La **transformación de coordenadas polares a rectangulares** es un proceso fundamental en física y matemáticas, especialmente en el estudio del movimiento circular o de proyectiles.</p>
+            
+            <h3>Fórmulas de Conversión</h3>
+            <p>Para convertir un punto \( (r, \theta) \) de coordenadas polares a coordenadas rectangulares \( (x, y) \), se utilizan las siguientes fórmulas:</p>
+            
+            <div class="equation-box">
+                <p>Para encontrar el valor de \( x \):</p>
+                $$ x = r \cos(\theta) $$
+            </div>
+
+            <div class="equation-box">
+                <p>Para encontrar el valor de \( y \):</p>
+                $$ y = r \sin(\theta) $$
+            </div>
+
+            <p>Donde \( \theta \) debe estar en radianes para que las funciones trigonométricas de la mayoría de los lenguajes de programación funcionen correctamente. Si el ángulo está en grados, primero debes convertirlo a radianes con la fórmula: \( \text{radianes} = \text{grados} \times (\pi / 180) \).</p>
+
+            <p>¡Ahora que conoces la teoría, es hora de ponerla en práctica en el siguiente módulo de gamificación!</p>
+        </div>
+    </main>
+</body>
+</html>

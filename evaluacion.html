@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación - Coordenadas Polares y Rectangulares</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav class="nav-dots">
+        <ul>
+            <li><a href="index.html">1</a></li>
+            <li><a href="teoria.html">2</a></li>
+            <li><a href="gamificacion.html">3</a></li>
+            <li><a href="evaluacion.html" class="active">4</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="content-page">
+            <h2>Evaluación de Coordenadas Polares y Rectangulares</h2>
+            <p>Selecciona la opción correcta para cada pregunta. ¡Al finalizar, podrás ver tus resultados!</p>
+
+            <form id="evaluationForm">
+                <div class="question-block" id="question1">
+                    <h3>Pregunta 1: Si un punto tiene coordenadas polares \( (r=5, \theta = 0) \), ¿cuáles son sus coordenadas rectangulares \( (x, y) \)?</h3>
+                    <div class="options-container">
+                        <label>
+                            <input type="radio" name="q1" value="A">
+                            <span>A) (5, 0)</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="q1" value="B">
+                            <span>B) (0, 5)</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="q1" value="C">
+                            <span>C) (-5, 0)</span>
+                        </label>
+                    </div>
+                    <div class="feedback" id="feedback1"></div>
+                </div>
+
+                <div class="question-block" id="question2">
+                    <h3>Pregunta 2: ¿Cuál es la fórmula para convertir el ángulo \( \theta \) de grados a radianes?</h3>
+                    <div class="options-container">
+                        <label>
+                            <input type="radio" name="q2" value="A">
+                            <span>A) \( \text{grados} \times 180 / \pi \)</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="q2" value="B">
+                            <span>B) \( \text{grados} \times \pi / 180 \)</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="q2" value="C">
+                            <span>C) \( \text{grados} / (\pi \times 180) \)</span>
+                        </label>
+                    </div>
+                    <div class="feedback" id="feedback2"></div>
+                </div>
+
+                <div class="question-block" id="question3">
+                    <h3>Pregunta 3: Un punto se encuentra en el eje Y negativo con un radio \( r=10 \). ¿Cuál sería su ángulo \( \theta \) en radianes?</h3>
+                    <div class="options-container">
+                        <label>
+                            <input type="radio" name="q3" value="A">
+                            <span>A) \( \pi / 2 \)</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="q3" value="B">
+                            <span>B) \( \pi \)</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="q3" value="C">
+                            <span>C) \( 3\pi / 2 \)</span>
+                        </label>
+                    </div>
+                    <div class="feedback" id="feedback3"></div>
+                </div>
+
+                <div class="submit-container">
+                    <button type="submit" class="action-btn">Revisar mis respuestas</button>
+                    <button type="button" class="action-btn secondary-btn" onclick="resetForm()">Reiniciar</button>
+                </div>
+            </form>
+            
+            <div id="results" class="results-container"></div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

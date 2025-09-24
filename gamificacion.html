@@ -1,0 +1,323 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Gamificación - Conversión de Coordenadas</title>
+    <link rel="stylesheet" href="styles.css">
+    
+    <script src="https://unpkg.com/blockly@12.0.0/blockly_compressed.js"></script>
+    <script src="https://unpkg.com/blockly@12.0.0/blocks_compressed.js"></script>
+    <script src="https://unpkg.com/blockly@12.0.0/javascript_compressed.js"></script>
+    <script src="https://unpkg.com/blockly@12.0.0/msg/es.js"></script>
+    <script src="https://unpkg.com/@blockly/theme-modern@7.0.1/dist/index.js"></script>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intro.js/7.2.0/introjs.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intro.js/7.2.0/intro.min.js"></script>
+
+    <style>
+        .blockly-and-graph-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        #blocklyDiv {
+            height: 400px;
+            flex-grow: 1;
+            min-width: 300px;
+        }
+        #graph-container {
+            flex-grow: 1;
+            min-width: 400px;
+        }
+        .action-btn {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            font-size: 16px;
+        }
+        .action-btn:hover {
+            background-color: #218838;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+
+</head>
+<body>
+    <nav class="nav-dots">
+        <ul>
+            <li><a href="index.html">1</a></li>
+            <li><a href="teoria.html">2</a></li>
+            <li><a href="gamificacion.html" class="active">3</a></li>
+            <li><a href="evaluacion.html">4</a></li>
+        </ul>
+    </nav>
+    <main class="main-content">
+        <div id="Titulo" class="titulo_parrafo">
+            <h2>Retos de Gamificación</h2>
+            <p>Usa los bloques para convertir coordenadas polares a rectangulares. ¡Completa los retos para avanzar!</p>
+        </div>
+        <hr>
+        <div id="reto-container">
+            <h3 id="reto-title"></h3>
+            <div id="reto-description"></div>
+            <div id="reto-message"></div>
+            <div class="blockly-and-graph-container">
+                <div id="blocklyDiv"></div>
+                <div id="graph-container"></div>
+            </div>
+            <div id="button-container" style="margin-top: 20px;">
+                <button id="evaluar-btn" class="action-btn">Evaluar</button>
+                <button id="siguiente-btn" class="action-btn hidden">Siguiente Reto</button>
+            </div>
+        </div>
+    </main>
+    <xml xmlns="https://developers.google.com/blockly/xml" id="toolbox" style="display: none">
+        <category name="Lógica" colour="%{BKY_LOGIC_HUE}">
+            <block type="controls_if"></block>
+            <block type="logic_compare"></block>
+        </category>
+        <category name="Matemáticas" colour="%{BKY_MATH_HUE}">
+            <block type="math_number"></block>
+            <block type="math_arithmetic"></block>
+            <block type="math_single">
+                <field name="OP">SIN</field>
+            </block>
+            <block type="math_single">
+                <field name="OP">COS</field>
+            </block>
+            <block type="math_constant"></block>
+            <block type="math_round"></block>
+        </category>
+        <category name="Variables" custom="VARIABLE" colour="%{BKY_VARIABLES_HUE}"></category>
+        <category name="Funciones" custom="PROCEDURE" colour="%{BKY_PROCEDURES_HUE}"></category>
+    </xml>
+    <xml xmlns="https://developers.google.com/blockly/xml" id="startBlocks" style="display: none">
+        <block type="procedures_defnoreturn" x="70" y="70" deletable="false">
+            <field name="NAME">convertir_coordenadas</field>
+            <comment pinned="false" movable="false" text="Escribe tu lógica aquí para convertir r y theta a x e y."></comment>
+            <statement name="STACK">
+                <block type="variables_set">
+                    <field name="VAR" id="varX" variabletype="">x</field>
+                    <value name="VALUE">
+                        <block type="math_arithmetic">
+                            <field name="OP">MULTIPLY</field>
+                            <value name="A">
+                                <block type="variables_get">
+                                    <field name="VAR" id="varR" variabletype="">r</field>
+                                </block>
+                            </value>
+                            <value name="B">
+                                <block type="math_single">
+                                    <field name="OP">COS</field>
+                                    <value name="NUM">
+                                        <block type="variables_get">
+                                            <field name="VAR" id="varTheta" variabletype="">theta</field>
+                                        </block>
+                                    </value>
+                                </block>
+                            </value>
+                        </block>
+                    </value>
+                    <next>
+                        <block type="variables_set">
+                            <field name="VAR" id="varY" variabletype="">y</field>
+                            <value name="VALUE">
+                                <block type="math_arithmetic">
+                                    <field name="OP">MULTIPLY</field>
+                                    <value name="A">
+                                        <block type="variables_get">
+                                            <field name="VAR" id="varR" variabletype="">r</field>
+                                        </block>
+                                    </value>
+                                    <value name="B">
+                                        <block type="math_single">
+                                            <field name="OP">SIN</field>
+                                            <value name="NUM">
+                                                <block type="variables_get">
+                                                    <field name="VAR" id="varTheta" variabletype="">theta</field>
+                                                </block>
+                                            </value>
+                                        </block>
+                                    </value>
+                                </block>
+                            </value>
+                        </block>
+                    </next>
+                </block>
+            </statement>
+        </block>
+    </xml>
+    <script>
+        const retos = [
+            { r: 5, theta: 0, nombre: 'Reto 1: Eje X Positivo', hint: 'El ángulo es 0, y el radio es 5. Debería estar en el eje X.' },
+            { r: 10, theta: Math.PI / 2, nombre: 'Reto 2: Eje Y Positivo', hint: 'El ángulo es 90 grados (pi/2 radianes). Debería estar en el eje Y.' },
+            { r: 7, theta: Math.PI, nombre: 'Reto 3: Eje X Negativo', hint: 'El ángulo es 180 grados (pi radianes). Debería estar en el eje X negativo.' },
+            { r: 12, theta: (3 * Math.PI) / 2, nombre: 'Reto 4: Eje Y Negativo', hint: 'El ángulo es 270 grados (3pi/2 radianes). Debería estar en el eje Y negativo.' },
+            { r: 5 * Math.sqrt(2), theta: Math.PI / 4, nombre: 'Reto 5: Cuadrante 1', hint: 'El ángulo es 45 grados (pi/4 radianes). El seno y coseno de este ángulo son iguales.' }
+        ];
+
+        let workspace = null;
+        let retoActualIndex = 0;
+        const retoTitleEl = document.getElementById('reto-title');
+        const retoDescriptionEl = document.getElementById('reto-description');
+        const evaluarBtn = document.getElementById('evaluar-btn');
+        const siguienteBtn = document.getElementById('siguiente-btn');
+        const retoMessageEl = document.getElementById('reto-message');
+        const graphContainer = document.getElementById('graph-container');
+
+        function init() {
+            const blocklyArea = document.getElementById('blocklyDiv');
+            const blocklyToolbox = document.getElementById('toolbox');
+            const blocklyStartBlocks = document.getElementById('startBlocks');
+
+            workspace = Blockly.inject(blocklyArea, {
+                toolbox: blocklyToolbox,
+                theme: Blockly.Theme.defineTheme('custom_theme', {
+                    'base': Blockly.Themes.Modern,
+                    'componentStyles': {
+                        'workspaceBackgroundColour': '#f0f4f7',
+                        'toolboxBackgroundColour': '#d8e2e9',
+                        'toolboxForegroundColour': '#555',
+                        'flyoutBackgroundColour': '#c9d4db',
+                        'flyoutForegroundColour': '#444',
+                        'flyoutOpacity': 1,
+                        'scrollbarColour': '#a6a6a6',
+                        'insertionMarkerColour': '#fff',
+                        'insertionMarkerOpacity': 0.3,
+                        'gridColour': '#91a4b4',
+                        'cursorColour': '#ff3333',
+                    },
+                }),
+                zoom: {
+                    controls: true,
+                    wheel: true,
+                    startScale: 1.0,
+                    maxScale: 3,
+                    minScale: 0.3,
+                    scaleSpeed: 1.2
+                },
+            });
+
+            Blockly.Xml.domToWorkspace(blocklyStartBlocks, workspace);
+            cargarReto(retoActualIndex);
+        }
+
+        function cargarReto(index) {
+            if (index < retos.length) {
+                retoActualIndex = index;
+                const reto = retos[retoActualIndex];
+                retoTitleEl.textContent = reto.nombre;
+                retoDescriptionEl.textContent = `Convierte las coordenadas polares r = ${reto.r} y θ = ${Math.round(reto.theta * 180 / Math.PI)}° a coordenadas rectangulares (x, y).`;
+                retoMessageEl.textContent = '';
+                siguienteBtn.classList.add('hidden');
+                evaluarBtn.classList.remove('hidden');
+                workspace.clear();
+                const blocklyStartBlocks = document.getElementById('startBlocks');
+                Blockly.Xml.domToWorkspace(blocklyStartBlocks, workspace);
+                Plotly.newPlot(graphContainer, [], {
+                    title: 'Plano Cartesiano',
+                    xaxis: { range: [-15, 15] },
+                    yaxis: { range: [-15, 15] },
+                    grid: { rows: 10, columns: 10 }
+                });
+            } else {
+                retoTitleEl.textContent = '¡Felicidades, has completado todos los retos!';
+                retoDescriptionEl.textContent = 'Has demostrado tu habilidad para convertir coordenadas polares a rectangulares.';
+                evaluarBtn.classList.add('hidden');
+                siguienteBtn.classList.add('hidden');
+            }
+        }
+
+        evaluarBtn.addEventListener('click', () => {
+            const code = Blockly.JavaScript.workspaceToCode(workspace);
+            const reto = retos[retoActualIndex];
+            const r = reto.r;
+            const theta = reto.theta;
+            let x, y;
+
+            try {
+                eval(code);
+                const xCalculado = r * Math.cos(theta);
+                const yCalculado = r * Math.sin(theta);
+                const xUsuario = x;
+                const yUsuario = y;
+
+                const tolerance = 0.001;
+                if (Math.abs(xUsuario - xCalculado) < tolerance && Math.abs(yUsuario - yCalculado) < tolerance) {
+                    retoMessageEl.textContent = '¡Correcto! ✅ ¡Buen trabajo!';
+                    retoMessageEl.style.color = 'green';
+                    siguienteBtn.classList.remove('hidden');
+                    evaluarBtn.classList.add('hidden');
+                } else {
+                    retoMessageEl.textContent = `Incorrecto. ❌ La respuesta correcta es (${xCalculado.toFixed(2)}, ${yCalculado.toFixed(2)}).`;
+                    retoMessageEl.style.color = 'red';
+                }
+
+                const trace1 = {
+                    x: [xCalculado],
+                    y: [yCalculado],
+                    mode: 'markers',
+                    type: 'scatter',
+                    name: 'Punto Correcto',
+                    marker: { size: 10, color: 'blue' }
+                };
+                const trace2 = {
+                    x: [xUsuario],
+                    y: [yUsuario],
+                    mode: 'markers',
+                    type: 'scatter',
+                    name: 'Tu Punto',
+                    marker: { size: 10, color: 'red', symbol: 'x' }
+                };
+
+                const data = [trace1, trace2];
+                const layout = {
+                    title: 'Representación de Coordenadas',
+                    xaxis: { range: [-15, 15], title: 'Eje X' },
+                    yaxis: { range: [-15, 15], title: 'Eje Y' },
+                    shapes: [{
+                        type: 'line',
+                        x0: 0,
+                        y0: 0,
+                        x1: xCalculado,
+                        y1: yCalculado,
+                        line: { color: 'blue', width: 2 }
+                    }],
+                    annotations: [{
+                        x: xCalculado / 2,
+                        y: yCalculado / 2,
+                        xref: 'x',
+                        yref: 'y',
+                        text: `r=${reto.r}`,
+                        showarrow: false,
+                        xanchor: 'left',
+                        yanchor: 'bottom',
+                        bgcolor: 'rgba(255, 255, 255, 0.7)'
+                    }]
+                };
+
+                Plotly.newPlot(graphContainer, data, layout);
+
+            } catch (e) {
+                retoMessageEl.textContent = `Error en el código: ${e.message}`;
+                retoMessageEl.style.color = 'red';
+            }
+        });
+
+        siguienteBtn.addEventListener('click', () => {
+            cargarReto(retoActualIndex + 1);
+        });
+
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
